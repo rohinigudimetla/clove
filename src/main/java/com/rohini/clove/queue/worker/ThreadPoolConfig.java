@@ -6,7 +6,7 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.scheduling.concurrent.ThreadPoolTaskScheduler;
 
 @Configuration
-@EnableConfigurationProperties(LaneProperties.class)
+@EnableConfigurationProperties({LaneProperties.class, SweepProperties.class})
 public class ThreadPoolConfig {
     private LaneProperties laneProperties;
     public ThreadPoolConfig(LaneProperties properties){
@@ -19,7 +19,7 @@ public class ThreadPoolConfig {
             total = total + count;
         }
         ThreadPoolTaskScheduler scheduler = new ThreadPoolTaskScheduler();
-        scheduler.setPoolSize(total);
+        scheduler.setPoolSize(total+1);
         return scheduler;
     }
 }

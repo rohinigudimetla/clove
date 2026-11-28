@@ -32,7 +32,7 @@ public class JobWorker {
             int durationMs = (int) (System.currentTimeMillis() - start);
             jobRepository.complete(job.getId(), key, durationMs);
         } catch (Exception e) {
-            jobRepository.markFailed(job.getId(), job.getAttemptsMade() + 1, e.getMessage());
+            jobRepository.markFailed(job.getId(), job.getAttemptsMade() + 1, e.getMessage(), workerId);
         }
 
     }

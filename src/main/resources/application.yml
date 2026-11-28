@@ -20,7 +20,8 @@ clove:
     heavy: 2
     medium: 1
     light: 1
-
+  sweep:
+    threshold-seconds: 30
 
 
 
