@@ -5,7 +5,7 @@ import com.rohini.clove.queue.handler.JobContext;
 import com.rohini.clove.queue.handler.JobHandler;
 import com.rohini.clove.queue.job.Job;
 import com.rohini.clove.queue.job.JobRepository;
-import org.springframework.scheduling.annotation.Scheduled;
+
 import org.springframework.stereotype.Component;
 
 @Component
@@ -18,9 +18,9 @@ public class JobWorker {
         registry = handlerRegistry;
     }
 
-    @Scheduled(fixedDelay = 2000)
-    public void pollAndProcess(){
-        Job job = jobRepository.claimNext("heavy", "heavy-1");
+
+    public void pollAndProcess(String lane, String workerId){
+        Job job = jobRepository.claimNext(lane, workerId);
         if (job == null) {
             return;
         }

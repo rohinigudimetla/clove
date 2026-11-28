@@ -15,7 +15,11 @@ spring:
     locations: classpath:db/migration
 server:
   port: ${PORT:8080}
-
+clove:
+  lanes:
+    heavy: 2
+    medium: 1
+    light: 1
 
 
 
