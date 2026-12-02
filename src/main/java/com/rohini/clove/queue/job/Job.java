@@ -50,4 +50,19 @@ public class Job {
         return attemptsMade;
     }
 
+    public JobStatus getStatus() {
+        return status;
+    }
+
+    public int getProgress() {
+        return progress;
+    }
+
+    public Integer getMaxAttempts() {
+        return maxAttempts;
+    }
+
+    public String getLastError() {
+        return lastError;
+    }
 }
