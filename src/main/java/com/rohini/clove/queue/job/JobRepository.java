@@ -5,6 +5,8 @@ import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
+
 public interface JobRepository extends JpaRepository<Job, Long> {
     @Modifying
     @Transactional
@@ -49,4 +51,7 @@ public interface JobRepository extends JpaRepository<Job, Long> {
     @Transactional
     @Query(value = "UPDATE jobs SET status = 'PROCESSING', claimed_at = now(), last_progress_at = now(), worker_id = :workerId WHERE id = (SELECT id FROM jobs WHERE status = 'PENDING' AND run_at <= now() AND lane = :lane ORDER BY priority ASC, created_at ASC LIMIT 1 FOR UPDATE SKIP LOCKED) RETURNING *", nativeQuery = true)
     Job claimNext(String lane, String workerId);
+
+    @Query(value = "SELECT * FROM jobs WHERE status = CAST(:status AS job_status) ORDER BY id DESC LIMIT :limit OFFSET :offset", nativeQuery = true)
+    List<Job> findMany(String status, int limit, int offset);
 }
