@@ -2,12 +2,14 @@ package com.rohini.clove.queue.api;
 
 import com.rohini.clove.queue.job.Job;
 import com.rohini.clove.queue.job.JobService;
+import com.rohini.clove.queue.job.JobStatus;
 import jakarta.validation.Valid;
 import org.springframework.boot.availability.ApplicationAvailability;
 import org.springframework.boot.availability.ReadinessState;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
+import software.amazon.awssdk.services.s3.presigner.model.PresignedGetObjectRequest;
 
 @RestController
 @RequestMapping("/jobs")
@@ -59,5 +61,21 @@ public class JobController {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Only a FAILED job can be retried");
         }
         return new JobResponse(jobService.findById(id));
+    }
+
+    @GetMapping("/{id}/download-url")
+    public DownloadResponse downloadUrl(@PathVariable Long id) {
+        Job job = jobService.findById(id);
+        if (job == null) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "No job with id " + id);
+        }
+        if (job.getStatus() != JobStatus.COMPLETED) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Only a COMPLETED job has a download link");
+        }
+        if (job.getResultKey() == null) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Job " + id + " made no file");
+        }
+        PresignedGetObjectRequest link = jobService.downloadUrl(job);
+        return new DownloadResponse(link.url().toExternalForm(), link.expiration());
     }
 }
