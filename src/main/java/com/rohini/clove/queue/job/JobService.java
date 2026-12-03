@@ -1,19 +1,23 @@
 package com.rohini.clove.queue.job;
 
 import com.rohini.clove.queue.api.JobRequest;
+import com.rohini.clove.queue.storage.FileStorage;
 import com.rohini.clove.queue.worker.LaneProperties;
 import org.springframework.stereotype.Component;
+import software.amazon.awssdk.services.s3.presigner.model.PresignedGetObjectRequest;
 import tools.jackson.databind.json.JsonMapper;
 
 @Component
 public class JobService {
     private JobRepository jobRepository;
     private LaneProperties laneProperties;
+    private FileStorage fileStorage;
     private JsonMapper jsonMapper = new JsonMapper();
 
-    public JobService(JobRepository repository, LaneProperties laneProps){
+    public JobService(JobRepository repository, LaneProperties laneProps, FileStorage storage){
         jobRepository = repository;
         laneProperties = laneProps;
+        fileStorage = storage;
     }
 
     public Job submit(JobRequest request){
@@ -60,5 +64,7 @@ public class JobService {
         return jobRepository.resetForRetry(id) == 1;
     }
 
+    public PresignedGetObjectRequest downloadUrl(Job job) {
+        return fileStorage.presignDownload(job.getResultKey());
     }
-
+}
