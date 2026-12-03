@@ -32,6 +32,14 @@ public class JobController {
         return new JobResponse(job);
     }
 
+    @GetMapping
+    public JobListResponse list(@RequestParam JobStatus status, @RequestParam(defaultValue = "1") int page) {
+        if (page < 1) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "page starts at 1");
+        }
+        return jobService.list(status, page);
+    }
+
     @GetMapping("/{id}")
     public JobResponse get(@PathVariable Long id) {
         Job job = jobService.findById(id);
