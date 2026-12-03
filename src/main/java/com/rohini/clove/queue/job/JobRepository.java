@@ -28,7 +28,7 @@ public interface JobRepository extends JpaRepository<Job, Long> {
 
     @Modifying
     @Transactional
-    @Query(value = "UPDATE jobs SET status = 'PENDING', attempts_made = 0, run_at = now(), failed_at = NULL, last_error = NULL WHERE id = :id AND status = 'FAILED'", nativeQuery = true)
+    @Query(value = "UPDATE jobs SET status = 'PENDING', attempts_made = 0, run_at = now(), failed_at = NULL, last_error = NULL, progress = 0 WHERE id = :id AND status = 'FAILED'", nativeQuery = true)
     int resetForRetry(Long id);
 
     @Modifying
