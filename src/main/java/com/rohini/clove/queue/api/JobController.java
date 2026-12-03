@@ -38,4 +38,26 @@ public class JobController {
         }
         return new JobResponse(job);
     }
+
+    @PostMapping("/{id}/cancel")
+    public JobResponse cancel(@PathVariable Long id) {
+        if (!jobService.cancel(id)) {
+            if (jobService.findById(id) == null) {
+                throw new ResponseStatusException(HttpStatus.NOT_FOUND, "No job with id " + id);
+            }
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Only a PENDING job can be cancelled");
+        }
+        return new JobResponse(jobService.findById(id));
+    }
+
+    @PostMapping("/{id}/retry")
+    public JobResponse retry(@PathVariable Long id) {
+        if (!jobService.retry(id)) {
+            if (jobService.findById(id) == null) {
+                throw new ResponseStatusException(HttpStatus.NOT_FOUND, "No job with id " + id);
+            }
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Only a FAILED job can be retried");
+        }
+        return new JobResponse(jobService.findById(id));
+    }
 }
