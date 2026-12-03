@@ -54,4 +54,7 @@ public interface JobRepository extends JpaRepository<Job, Long> {
 
     @Query(value = "SELECT * FROM jobs WHERE status = CAST(:status AS job_status) ORDER BY id DESC LIMIT :limit OFFSET :offset", nativeQuery = true)
     List<Job> findMany(String status, int limit, int offset);
+
+    @Query(value = "SELECT CAST(status AS text) AS status, COUNT(*) AS total FROM jobs GROUP BY status", nativeQuery = true)
+    List<StatusCount> countByStatus();
 }
