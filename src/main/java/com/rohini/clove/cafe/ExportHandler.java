@@ -2,10 +2,8 @@ package com.rohini.clove.cafe;
 
 import com.rohini.clove.queue.handler.JobContext;
 import com.rohini.clove.queue.handler.JobHandler;
+import com.rohini.clove.queue.storage.FileStorage;
 import org.springframework.stereotype.Component;
-import software.amazon.awssdk.core.sync.RequestBody;
-import software.amazon.awssdk.services.s3.S3Client;
-import software.amazon.awssdk.services.s3.model.PutObjectRequest;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.json.JsonMapper;
 
@@ -17,11 +15,11 @@ public class ExportHandler implements JobHandler {
 
     private JsonMapper jsonMapper = new JsonMapper();
     private OrderRepository orderRepository;
-    private S3Client s3Client = S3Client.create();
-    private String bucket = System.getenv("CLOVE_S3_BUCKET");
+    private FileStorage fileStorage;
 
-    public ExportHandler(OrderRepository repository){
+    public ExportHandler(OrderRepository repository, FileStorage storage){
         orderRepository = repository;
+        fileStorage = storage;
     }
 
     @Override
@@ -47,12 +45,7 @@ public class ExportHandler implements JobHandler {
             context.reportProgress(percent);
         }
         String key = "exports/" + UUID.randomUUID() + ".csv";
-        PutObjectRequest request = PutObjectRequest.builder()
-                .bucket(bucket)
-                .key(key)
-                .build();
-        RequestBody body = RequestBody.fromString(csv.toString());
-        s3Client.putObject(request, body);
+        fileStorage.upload(key, csv.toString());
         return key;
     }
 }
