@@ -69,4 +69,12 @@ public class Job {
     public String getResultKey() {
         return resultKey;
     }
+
+    public String getWorkerId() {
+        return workerId;
+    }
+
+    public Instant getCreatedAt() {
+        return createdAt;
+    }
 }
