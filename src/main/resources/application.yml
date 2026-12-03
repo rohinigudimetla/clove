@@ -16,6 +16,7 @@ spring:
 server:
   port: ${PORT:8080}
 clove:
+  api-key: ${CLOVE_API_KEY}
   lanes:
     heavy: 2
     medium: 1
