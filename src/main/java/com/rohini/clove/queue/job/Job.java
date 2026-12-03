@@ -65,4 +65,8 @@ public class Job {
     public String getLastError() {
         return lastError;
     }
+
+    public String getResultKey() {
+        return resultKey;
+    }
 }
