@@ -52,5 +52,13 @@ public class JobService {
         return jobRepository.findById(id).orElse(null);
     }
 
+    public boolean cancel(Long id) {
+        return jobRepository.cancel(id) == 1;
+    }
+
+    public boolean retry(Long id) {
+        return jobRepository.resetForRetry(id) == 1;
+    }
+
     }
 
