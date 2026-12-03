@@ -15,7 +15,7 @@ public class ApiKeyFilter extends OncePerRequestFilter {
     private String apiKey;
 
     public ApiKeyFilter(@Value("${clove.api-key}") String key) {
-        apiKey = key;
+        apiKey = key.strip();
     }
 
     @Override
