@@ -15,7 +15,7 @@ public interface JobRepository extends JpaRepository<Job, Long> {
 
     @Modifying
     @Transactional
-    @Query(value = "UPDATE jobs SET status = 'COMPLETED', result_key = :resultKey, duration_ms = :durationMs WHERE id = :id AND status <> 'COMPLETED'", nativeQuery = true)
+    @Query(value = "UPDATE jobs SET status = 'COMPLETED', result_key = :resultKey, duration_ms = :durationMs, last_error = NULL WHERE id = :id AND status <> 'COMPLETED'", nativeQuery = true)
     int complete(Long id, String resultKey, int durationMs);
 
     @Modifying
