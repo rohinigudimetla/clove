@@ -13,6 +13,9 @@ spring:
   flyway:
     enabled: true
     locations: classpath:db/migration
+  mvc:
+    problemdetails:
+      enabled: true
 server:
   port: ${PORT:8080}
 clove:
@@ -23,9 +26,3 @@ clove:
     light: 1
   sweep:
     threshold-seconds: 30
-
-
-
-
-
-
